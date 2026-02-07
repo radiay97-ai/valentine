@@ -1,0 +1,200 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Mauli, Be My Valentine 💖</title>
+
+<style>
+* { box-sizing: border-box; }
+
+body {
+  height: 100vh;
+  margin: 0;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  font-family: system-ui, sans-serif;
+  background: linear-gradient(135deg, #ffb3c6, #ffe6eb);
+  overflow: hidden;
+}
+
+/* Floating hearts */
+.heart {
+  position: fixed;
+  bottom: -10px;
+  font-size: 1.5rem;
+  animation: floatUp linear infinite;
+  opacity: 0.6;
+}
+
+@keyframes floatUp {
+  from { transform: translateY(0); }
+  to { transform: translateY(-120vh); }
+}
+
+.card {
+  background: white;
+  padding: 26px;
+  border-radius: 20px;
+  width: 90%;
+  max-width: 360px;
+  text-align: center;
+  box-shadow: 0 15px 35px rgba(0,0,0,0.2);
+  z-index: 2;
+}
+
+h1 {
+  margin-bottom: 20px;
+  font-size: 1.6rem;
+}
+
+.buttons {
+  position: relative;
+  height: 200px;
+}
+
+button {
+  padding: 14px 26px;
+  font-size: 1rem;
+  border: none;
+  border-radius: 999px;
+  cursor: pointer;
+  transition: transform 0.25s ease, box-shadow 0.25s ease;
+}
+
+/* YES button */
+#yes {
+  background: #ff4d6d;
+  color: white;
+  animation: pulse 1.6s infinite;
+  box-shadow: 0 0 15px rgba(255,77,109,0.6);
+}
+
+@keyframes pulse {
+  0%,100% { transform: scale(1); }
+  50% { transform: scale(1.08); }
+}
+
+/* NO button */
+#no {
+  position: absolute;
+  background: #adb5bd;
+  color: white;
+  left: 50%;
+  transform: translateX(-50%);
+}
+
+#no:hover {
+  animation: shake 0.3s;
+}
+
+@keyframes shake {
+  0% { transform: translateX(-50%) rotate(0); }
+  25% { transform: translateX(-48%) rotate(2deg); }
+  50% { transform: translateX(-52%) rotate(-2deg); }
+  75% { transform: translateX(-49%) rotate(1deg); }
+}
+
+/* Kiss & hearts explosion */
+.burst {
+  position: fixed;
+  font-size: 2rem;
+  pointer-events: none;
+  animation: burst 1.5s ease-out forwards;
+}
+
+@keyframes burst {
+  from { transform: translate(0,0) scale(0.5); opacity:1; }
+  to { transform: translate(var(--x),var(--y)) scale(1.4); opacity:0; }
+}
+</style>
+</head>
+
+<body>
+
+<div class="card">
+  <h1 id="question">Mauli, will you be my Valentine? 💘</h1>
+
+  <div class="buttons">
+    <button id="yes">Yes 💖</button>
+    <button id="no">No 🙃</button>
+  </div>
+</div>
+
+<script>
+const NAME = "Mauli";
+
+/* Floating hearts background */
+setInterval(() => {
+  const heart = document.createElement("div");
+  heart.className = "heart";
+  heart.innerText = "💖";
+  heart.style.left = Math.random() * 100 + "vw";
+  heart.style.animationDuration = 5 + Math.random() * 5 + "s";
+  document.body.appendChild(heart);
+  setTimeout(() => heart.remove(), 10000);
+}, 400);
+
+const noBtn = document.getElementById("no");
+const yesBtn = document.getElementById("yes");
+const question = document.getElementById("question");
+const container = document.querySelector(".buttons");
+
+let yesScale = 1;
+
+function dodgeNo() {
+  const maxX = container.clientWidth - noBtn.offsetWidth;
+  const maxY = container.clientHeight - noBtn.offsetHeight;
+
+  noBtn.style.left = Math.random() * maxX + "px";
+  noBtn.style.top = Math.random() * maxY + "px";
+
+  yesScale += 0.15;
+  yesBtn.style.transform = `scale(${yesScale})`;
+
+  question.innerText = `Mauli… please don’t say no 🥺💔`;
+}
+
+noBtn.addEventListener("mouseover", dodgeNo);
+noBtn.addEventListener("touchstart", (e) => {
+  e.preventDefault();
+  dodgeNo();
+});
+
+yesBtn.addEventListener("click", () => {
+  for (let i = 0; i < 50; i++) {
+    const el = document.createElement("div");
+    el.className = "burst";
+    el.innerText = Math.random() > 0.5 ? "💖" : "😘";
+
+    const x = (Math.random() - 0.5) * window.innerWidth;
+    const y = (Math.random() - 0.5) * window.innerHeight;
+
+    el.style.left = "50%";
+    el.style.top = "50%";
+    el.style.setProperty("--x", `${x}px`);
+    el.style.setProperty("--y", `${y}px`);
+
+    document.body.appendChild(el);
+    setTimeout(() => el.remove(), 1500);
+  }
+
+  setTimeout(() => {
+    document.body.innerHTML = `
+      <div style="
+        text-align:center;
+        font-size:1.9rem;
+        padding:40px;
+        animation:pulse 1.5s infinite;
+      ">
+        💕🥰 YAY, MAULI!!! 🥰💕<br><br>
+        I can’t wait to be your Valentine 💘
+      </div>
+    `;
+  }, 700);
+});
+</script>
+
+</body>
+</html>
